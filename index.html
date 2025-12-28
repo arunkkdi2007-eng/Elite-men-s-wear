@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Elite Men's Fashion - Premium Clothing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+        }
+
+        /* Navbar */
+        nav {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 1.5rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=1600') center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #ddd;
+        }
+
+        .cta-btn {
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Registration Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            margin: 5% auto;
+            padding: 3rem;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(255, 215, 0, 0.3);
+            position: relative;
+            animation: slideDown 0.5s;
+        }
+
+        .close {
+            color: #FFD700;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #FFA500;
+        }
+
+        .modal h2 {
+            color: #FFD700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ddd;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid #FFD700;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #FFA500;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.4);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-info {
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .category-info h3 {
+            font-size: 2rem;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-info p {
+            color: #ddd;
+            font-size: 1.1rem;
+        }
+
+        /* Offers Section */
+        .offers-banner {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 3rem 0;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .offers-banner h2 {
+            color: #000;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .offers-banner p {
+            color: #1a1a1a;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 4rem;
+            border-radius: 20px;
+            margin-top: 4rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,215,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .contact-item h3 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item p {
+            color: #ddd;
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 2rem;
+            text-align: center;
+            color: #888;
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <img src="Elite.webp" style="width:30px; border-radius:18px;">
+            <div class="logo">ELITE MEN</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#formal">Formal</a></li>
+                <li><a href="#ethnic">Ethnic</a></li>
+                <li><a href="#casual">Casual</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>REDEFINE YOUR STYLE</h1>
+            <p>Premium Men's Fashion for the Modern Gentleman</p>
+            <button class="cta-btn" onclick="openModal()">JOIN ELITE CLUB</button>
+        </div>
+    </section>
+
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Join Elite Men's Club</h2>
+            <form onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required placeholder="+91 XXXXX XXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="Create password">
+                </div>
+                <button type="submit" class="cta-btn" style="width: 100%;">REGISTER NOW</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Formal Wear Section -->
+    <section id="formal">
+        <h2 class="section-title">FORMAL COLLECTION</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="alert('View Formal Suits Collection')">
+                <img src="https://images.unsplash.com/photo-1594938291221-94f18cbb5660?w=800" alt="Formal Suits">
+                <div class="category-info">
+                    <h3>Premium Suits</h3>
+                    <p>Tailored perfection for business & events</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="alert('View Blazers Collection')">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800" alt="Blazers">
+                <div class="category-info">
+                    <h3>Designer Blazers</h3>
+                    <p>Sophisticated elegance redefined</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="alert('View Dress Shirts Collection')">
+                <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800" alt="Dress Shirts">
+                <div class="category-info">
+                    <h3>Dress Shirts</h3>
+                    <p>Crisp, stylish & professional</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ethnic Wear Section -->
+    <section id="ethnic">
+        <h2 class="section-title">ETHNIC COLLECTION</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="alert('View Kurta Collection')">
+                <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800" alt="Kurtas">
+                <div class="category-info">
+                    <h3>Designer Kurtas</h3>
+                    <p>Traditional meets contemporary</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="alert('View Sherwani Collection')">
+                <img src="https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?w=800" alt="Sherwanis">
+                <div class="category-info">
+                    <h3>Royal Sherwanis</h3>
+                    <p>Majestic designs for special occasions</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="alert('View Indo-Western Collection')">
+                <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=800" alt="Indo-Western">
+                <div class="category-info">
+                    <h3>Indo-Western</h3>
+                    <p>Fusion fashion at its finest</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casual Wear Section -->
+    <section id="casual">
+        <h2 class="section-title">CASUAL COLLECTION</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="alert('View T-Shirts Collection')">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" alt="T-Shirts">
+                <div class="category-info">
+                    <h3>Premium T-Shirts</h3>
+                    <p>Comfort meets style daily</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="alert('View Jeans Collection')">
+                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=800" alt="Jeans">
+                <div class="category-info">
+                    <h3>Designer Jeans</h3>
+                    <p>Perfect fit, timeless appeal</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="alert('View Casual Shirts Collection')">
+                <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800" alt="Casual Shirts">
+                <div class="category-info">
+                    <h3>Casual Shirts</h3>
+                    <p>Effortless style for every day</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section id="offers">
+        <h2 class="section-title">EXCLUSIVE OFFERS</h2>
+        
+        <div class="offers-banner">
+            <h2>🔥 TODAY'S MEGA DEAL 🔥</h2>
+            <p>FLAT 60% OFF on All Formal Wear</p>
+            <p style="font-size: 1.2rem; margin-top: 1rem;">+ Extra 10% on First Purchase</p>
+        </div>
+
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=800" alt="Offer 1">
+                <div class="category-info">
+                    <h3>Buy 2 Get 1 FREE</h3>
+                    <p>On all casual wear items</p>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800" alt="Offer 2">
+                <div class="category-info">
+                    <h3>Ethnic Special</h3>
+                    <p>Upto 50% OFF on Kurtas & Sherwanis</p>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1492447273231-0f8fecec1e3a?w=800" alt="Offer 3">
+                <div class="category-info">
+                    <h3>Premium Members</h3>
+                    <p>Extra 15% OFF on everything</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <h2 class="section-title">GET IN TOUCH</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <h3>📍 Visit Us</h3>
+                <p>123 Fashion Street<br>Chennai, Tamil Nadu<br>India - 600001</p>
+            </div>
+            <div class="contact-item">
+                <h3>📞 Call Us</h3>
+                <p>+91 98765 43210<br>+91 87654 32109<br>Mon-Sat: 10AM - 8PM</p>
+            </div>
+            <div class="contact-item">
+                <h3>✉️ Email Us</h3>
+                <p>info@elitemen.com<br>support@elitemen.com<br>We reply within 24hrs</p>
+            </div>
+            <div class="contact-item">
+                <h3>🌐 Follow Us</h3>
+                <p>@elitemenfashion<br>Instagram | Facebook<br>Twitter | YouTube</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Elite Men's Fashion. All Rights Reserved. | Premium Quality | Authentic Brands</p>
+    </footer>
+
+    <script>
+        function openModal() {
+            document.getElementById('registrationModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('registrationModal').style.display = 'none';
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('congratulations! Registration Successful! Welcome to Elite Men\'s Club!');
+            closeModal();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('registrationModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
